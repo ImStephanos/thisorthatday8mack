@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 7 | Christmas This or That</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at bottom,#793e28,#251c25 65%,#102b28);color:#fff4dc;font-family:system-ui,sans-serif;min-height:100vh;text-align:center}main{position:relative;z-index:2;max-width:850px;margin:auto;padding:65px 20px 30px}h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,68px);margin:12px 0;color:#ffe5a0;text-shadow:0 3px 20px #c77738}small{letter-spacing:4px}button{font:inherit;cursor:pointer;color:inherit} .choices{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:30px 0}.gift{position:relative;min-height:210px;border:2px solid #e8c479;border-radius:20px;padding:35px 20px 25px;background:linear-gradient(135deg,#a32942,#68162b);font-size:clamp(17px,3vw,23px);font-weight:700;box-shadow:0 12px 30px #0005;transition:.2s}.gift:nth-child(2){background:linear-gradient(135deg,#287b60,#104735)}.gift:hover,.gift:focus-visible{transform:translateY(-7px);box-shadow:0 0 30px #ffd77b88}.gift span{display:block;font-size:40px;margin-bottom:15px}.bar{height:9px;background:#ffffff22;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#f8cc77;transition:width .3s}.control{background:#ffffff12;border:1px solid #ffffff44;border-radius:30px;padding:10px 20px;margin:5px}.snow{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;color:white;z-index:1}@keyframes fall{to{transform:translate(70px,110vh) rotate(180deg)}}.lights{position:fixed;top:0;width:100%;display:flex;justify-content:space-around;z-index:3}.lights i{width:12px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 15px var(--c);animation:glow 1.5s alternate infinite}@keyframes glow{to{opacity:.35}}.scene{font-size:55px;letter-spacing:12px;margin:15px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}.result{text-align:left;background:#0003;padding:18px;border-radius:15px;line-height:1.6}.result li{padding:5px}.enter{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}}@media(max-width:500px){.choices{grid-template-columns:1fr;gap:12px}.gift{min-height:125px;padding:15px}.gift span{font-size:28px;margin:0}main{padding-top:45px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snow{display:none}}
+</style><div class="lights" id="lights"></div><main><small>DECEMBER 7 · DAY SEVEN</small><h1>Christmas This or That</h1><div class="scene" aria-hidden="true">🎄 🕯️ 🎁</div><div id="game"></div><button class="control" id="music">♫ Music off</button></main><script>
+const q=[
+  [
+    "Go back to your favourite Christmas as a kid",
+    "See what your Christmas will be like in 20 years"
+  ],
+  [
+    "Have Christmas like Stephan in Scotland",
+    "Have Christmas like Saber in California"
+  ],
+  [
+    "Sit on Arnold’s lap",
+    "Sit on Santa’s lap"
+  ],
+  [
+    "Get snowed in with Kiny on Christmas Day",
+    "Get snowed in with Beanz on Christmas Day"
+  ],
+  [
+    "Have Christmas in 1926",
+    "Have Christmas in 2126"
+  ],
+  [
+    "Let Blankie pick all your Christmas presents",
+    "Let Yuppi pick all your Christmas presents"
+  ],
+  [
+    "Have one Christmas with the whole group irl",
+    "Have Christmas with the whole group online for the next 20 years"
+  ],
+  [
+    "Have Simba be able to talk on Christmas Day",
+    "Have Simba be able to open his own Christmas presents"
+  ],
+  [
+    "Let Neverdark plan your entire Christmas Day",
+    "Let Hanyle plan your entire Christmas Day"
+  ],
+  [
+    "Get 100 random Christmas presents",
+    "Get one Christmas present you REALLY want"
+  ],
+  [
+    "Stay up all Christmas Eve talking about life with Alissa",
+    "Stay up all Christmas Eve laughing at stupid stuff with Kiny"
+  ],
+  [
+    "Get £10k to spend on yourself for Christmas",
+    "Get £20k to spend on your friends for Christmas"
+  ],
+  [
+    "See what Christmas was like for Stephan as a kid",
+    "See what Christmas was like for Saber as a kid"
+  ],
+  [
+    "Forget your worst Christmas",
+    "Relive your best Christmas"
+  ],
+  [
+    "Spend Christmas in a massive mansion with Beanz and Yuppi",
+    "Spend Christmas in a little snowy cabin with Blankie and Neverdark"
+  ],
+  [
+    "Get a Christmas card from everyone saying what they think of you",
+    "Get a Christmas card from everyone with their favourite memory of you"
+  ],
+  [
+    "Have Christmas with Hanyle’s family",
+    "Have Christmas with Alissa’s family"
+  ],
+  [
+    "Have Christmas last a whole month",
+    "Have Christmas twice a year"
+  ],
+  [
+    "Get your biggest Christmas wish",
+    "Give someone you care about their biggest Christmas wish"
+  ],
+  [
+    "Have the best Christmas ever but forget it the next day",
+    "Have a pretty average Christmas but remember it forever"
+  ]
+];
+let n=0,answers=[];const game=document.getElementById('game');function render(){if(n===q.length){game.innerHTML='<h2>20/20</h2><p>Now send me your answers</p><ol class="result">'+answers.map(a=>'<li>'+a+'</li>').join('')+'</ol><button class="control" id="copy">Copy my answers</button><button class="control" id="restart">Play again</button>';document.getElementById('copy').onclick=async()=>{const t='Mackenzie’s Christmas This or That\n'+answers.map((a,i)=>`${i+1}. ${a}`).join('\n');try{await navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Copied!'}catch{const x=document.createElement('textarea');x.value=t;game.append(x);x.select();}};document.getElementById('restart').onclick=()=>{n=0;answers=[];render()};return}game.innerHTML=`<p>Question ${n+1} of ${q.length}</p><div class="bar" role="progressbar" aria-valuenow="${n}" aria-valuemax="20"><i style="width:${n*5}%"></i></div><div class="choices enter">${q[n].map((a,i)=>`<button class="gift" data-choice="${i}"><span aria-hidden="true">${i?'🎄':'🎁'}</span>${a}</button>`).join('')}</div><button class="control" id="back" ${n===0?'disabled':''}>← Previous</button>`;game.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{answers[n]=q[n][+b.dataset.choice];n++;render()});document.getElementById('back').onclick=()=>{if(n){n--;answers.length=n;render()}}}render();for(let i=0;i<36;i++){let s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*16}px;animation-duration:${6+Math.random()*10}s;animation-delay:-${Math.random()*15}s;opacity:${.2+Math.random()*.7}`;document.body.append(s)}for(let i=0;i<24;i++){let s=document.createElement('i');s.style.setProperty('--c',['#ff5262','#ffd76b','#6fffc0','#77baff'][i%4]);s.style.animationDelay=`${i*.13}s`;document.getElementById('lights').append(s)}
+let ctx,timer,step=0;const tune=[64,64,64,0,64,64,64,0,64,67,60,62,64,0,0,0,65,65,65,65,65,64,64,64,64,62,62,64,62,0,67,0];function tick(){let note=tune[step++%tune.length];if(!note)return;let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='sine';o.frequency.value=440*2**((note-69)/12);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2)}document.getElementById('music').onclick=async function(){if(timer){clearInterval(timer);timer=null;this.textContent='♫ Music off'}else{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();tick();timer=setInterval(tick,230);this.textContent='♫ Music on'}catch{this.textContent='Music unavailable'}}};
+</script></html>
